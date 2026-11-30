@@ -82,7 +82,7 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | [ZID-005](features/features.yml) | WebAuthn passkey registration and login | planned | [`PRD.md`](PRD.md) | FR5 |
 | [ZID-006](features/features.yml) | Conformance test run against the OpenID suite | planned | [`PRD.md`](PRD.md) | FR6 |
 | [ZID-007](features/features.yml) | Standard CI gate | shipped | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | NFR1 |
-| [ZID-008](features/features.yml) | Constitution missions | planned | [`docs/constitution.md`](docs/constitution.md) · [`PRD.md`](PRD.md) | MR1 |
+| [ZID-008](features/features.yml) | Constitution missions | shipped | [`docs/constitution.md`](docs/constitution.md) · [`PRD.md`](PRD.md) | MR1 |
 
 **Requirement → feature trace**
 
