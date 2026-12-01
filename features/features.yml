@@ -85,3 +85,43 @@ features:
     surface: docs
     link: "docs/constitution.md"
     docs: "PRD.md"
+  - id: ZID-009
+    title: "Signing-key rotation with JWKS overlap"
+    description: "Rotate the signing key with a kid per key and an overlap window so in-flight tokens still verify. Tracked in https://github.com/bamr87/zer0-id/issues/18."
+    implemented: false
+    status: planned
+    prd: [FR7]
+    surface: api
+    docs: PRD.md
+    tags: [phase-4]
+    date: 2026-11-30
+  - id: ZID-010
+    title: "Persistent storage with SQLite backend"
+    description: "Storage interface for clients, codes and passkey credentials with in-memory and SQLite implementations. Tracked in https://github.com/bamr87/zer0-id/issues/19."
+    implemented: false
+    status: planned
+    prd: [FR8]
+    surface: infra
+    docs: PRD.md
+    tags: [phase-4]
+    date: 2026-11-30
+  - id: ZID-011
+    title: "Structured auth audit log"
+    description: "Append-only JSON-lines audit log of authentication events that never records secrets. Tracked in https://github.com/bamr87/zer0-id/issues/20."
+    implemented: false
+    status: planned
+    prd: [FR9]
+    surface: api
+    docs: PRD.md
+    tags: [phase-4]
+    date: 2026-11-30
+  - id: ZID-012
+    title: "Accessible passkey login UI"
+    description: "Server-rendered login and registration pages: keyboard accessible, WCAG 2.2 AA, strict CSP. Tracked in https://github.com/bamr87/zer0-id/issues/21."
+    implemented: false
+    status: planned
+    prd: [FR10]
+    surface: ui
+    docs: PRD.md
+    tags: [phase-4]
+    date: 2026-11-30

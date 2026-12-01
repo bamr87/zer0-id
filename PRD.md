@@ -12,6 +12,7 @@ Single sign-on for the fleet's apps, built from the specs up: OIDC discovery, au
 | --- | --- | --- |
 | 0.1 | 2026-10-28 | Initial requirements and phased roadmap (repo foundation). |
 | 0.2 | 2026-11-16 | Added §1.1 missions (amendment record in docs/amendments/). |
+| 0.3 | 2026-11-30 | Planned FR7–FR10 (phase 4) from the daily repo deep dive. |
 
 ## 1.1 Missions
 
@@ -62,7 +63,14 @@ Phases are the build order: an agent picks the earliest unserved requirement fir
 - FR5: WebAuthn passkey registration and login
 - FR6: Conformance test run against the OpenID suite
 
-### 4.4 Non-functional
+### 4.4 Phase 4 — Hardening and operations (planned, deep-dive 2026-11-30)
+
+- FR7: Signing-key rotation with a JWKS overlap window (tracked in [#18](https://github.com/bamr87/zer0-id/issues/18))
+- FR8: Persistent storage interface with in-memory and SQLite backends (tracked in [#19](https://github.com/bamr87/zer0-id/issues/19))
+- FR9: Append-only structured audit log of authentication events (tracked in [#20](https://github.com/bamr87/zer0-id/issues/20))
+- FR10: Accessible server-rendered passkey login and registration pages with a strict CSP (tracked in [#21](https://github.com/bamr87/zer0-id/issues/21))
+
+### 4.5 Non-functional
 
 - NFR1: CI (`.github/workflows/ci.yml`, the fleet standard gate) passes on every PR.
 - NFR2: No secrets or credentials are committed; configuration comes from environment variables.
@@ -83,6 +91,10 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | [ZID-006](features/features.yml) | Conformance test run against the OpenID suite | planned | [`PRD.md`](PRD.md) | FR6 |
 | [ZID-007](features/features.yml) | Standard CI gate | shipped | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | NFR1 |
 | [ZID-008](features/features.yml) | Constitution missions | shipped | [`docs/constitution.md`](docs/constitution.md) · [`PRD.md`](PRD.md) | MR1 |
+| [ZID-009](features/features.yml) | Signing-key rotation with JWKS overlap | planned | [`PRD.md`](PRD.md) | FR7 |
+| [ZID-010](features/features.yml) | Persistent storage with SQLite backend | planned | [`PRD.md`](PRD.md) | FR8 |
+| [ZID-011](features/features.yml) | Structured auth audit log | planned | [`PRD.md`](PRD.md) | FR9 |
+| [ZID-012](features/features.yml) | Accessible passkey login UI | planned | [`PRD.md`](PRD.md) | FR10 |
 
 **Requirement → feature trace**
 
@@ -96,4 +108,8 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | FR6 | ZID-006 |
 | NFR1 | ZID-007 |
 | MR1 | ZID-008 |
+| FR7 | ZID-009 |
+| FR8 | ZID-010 |
+| FR9 | ZID-011 |
+| FR10 | ZID-012 |
 <!-- features:end -->
