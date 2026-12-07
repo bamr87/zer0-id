@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"log"
 	"net/http"
 	"os"
@@ -17,7 +18,8 @@ import (
 //
 //	go build -ldflags "-X main.version=v0.1.0 -X main.commit=$(git rev-parse HEAD) -X main.builtAt=$(date -u +%FT%TZ)"
 //
-// When unset, buildInfo falls back to the VCS stamp Go embeds in the binary.
+// When unset, version and commit fall back to what Go embeds in the binary.
+// builtAt has no fallback: Go records the commit's time, not the build's.
 var (
 	version = ""
 	commit  = ""
@@ -79,20 +81,19 @@ func readyz(w http.ResponseWriter, _ *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{"status": "ok", "checks": map[string]string{}})
 }
 
-// buildInfo returns version, commit and build time: ldflags first, then the
-// module version and VCS stamp from debug.ReadBuildInfo.
-func buildInfo() (v, c, at string) {
+// buildInfo returns version, commit and build time: ldflags first, then, for
+// version and commit, the module version and VCS revision in bi (which may be
+// nil). Go reports "(devel)" for a build it has no version for, so that counts
+// as unset.
+func buildInfo(bi *debug.BuildInfo) (v, c, at string) {
 	v, c, at = version, commit, builtAt
-	if bi, ok := debug.ReadBuildInfo(); ok {
-		if v == "" && bi.Main.Version != "" {
+	if bi != nil {
+		if v == "" && bi.Main.Version != "(devel)" {
 			v = bi.Main.Version
 		}
 		for _, s := range bi.Settings {
-			switch {
-			case s.Key == "vcs.revision" && c == "":
+			if s.Key == "vcs.revision" && c == "" {
 				c = s.Value
-			case s.Key == "vcs.time" && at == "":
-				at = s.Value
 			}
 		}
 	}
@@ -104,7 +105,8 @@ func buildInfo() (v, c, at string) {
 
 // versionHandler is build metadata (UPS-BE-11).
 func versionHandler(w http.ResponseWriter, _ *http.Request) {
-	v, c, at := buildInfo()
+	bi, _ := debug.ReadBuildInfo() // nil when the binary carries none
+	v, c, at := buildInfo(bi)
 	writeJSON(w, http.StatusOK, map[string]string{
 		"name":     serviceName,
 		"version":  v,
@@ -133,11 +135,9 @@ func newServer(addr string, h http.Handler) *http.Server {
 	}
 }
 
-func main() {
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
-	defer stop()
-
-	srv := newServer(addr(), mux())
+// run serves until ctx is done, then shuts down gracefully. It returns nil
+// after a clean shutdown.
+func run(ctx context.Context, srv *http.Server) error {
 	errc := make(chan error, 1)
 	go func() {
 		log.Printf("%s listening on %s", serviceName, srv.Addr)
@@ -146,15 +146,26 @@ func main() {
 
 	select {
 	case err := <-errc:
-		if !errors.Is(err, http.ErrServerClosed) {
-			log.Fatal(err)
+		if errors.Is(err, http.ErrServerClosed) {
+			return nil
 		}
+		return err
 	case <-ctx.Done():
 		log.Println("shutting down")
 		sctx, cancel := context.WithTimeout(context.Background(), shutdownTimeout)
 		defer cancel()
 		if err := srv.Shutdown(sctx); err != nil {
-			log.Fatalf("shutdown: %v", err)
+			return fmt.Errorf("shutdown: %w", err)
 		}
+		return nil
+	}
+}
+
+func main() {
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	err := run(ctx, newServer(addr(), mux()))
+	stop()
+	if err != nil {
+		log.Fatal(err)
 	}
 }

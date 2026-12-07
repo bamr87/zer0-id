@@ -38,11 +38,11 @@ Configuration comes from environment variables; nothing is read from files.
 ZID_ADDR=:9090 go run .              # logs "zer0-id listening on :9090"
 curl -s localhost:9090/healthz       # {"status":"ok"}
 curl -s localhost:9090/readyz        # {"checks":{},"status":"ok"}
-curl -s localhost:9090/version       # {"built_at":…,"commit":…,"name":"zer0-id","version":…}
+curl -s localhost:9090/version       # {"built_at":"","commit":"","name":"zer0-id","version":"dev"}
 curl -s localhost:9090/.well-known/openid-configuration
 ```
 
-The server sets read-header, read, write and idle timeouts (5s, 10s, 15s, 60s) and shuts down gracefully on SIGINT or SIGTERM, waiting up to 10s for in-flight requests. `/version` reads the build stamp Go embeds; a release build can set it explicitly with `go build -ldflags "-X main.version=v0.1.0 -X main.commit=$(git rev-parse HEAD) -X main.builtAt=$(date -u +%FT%TZ)"`.
+The server sets read-header, read, write and idle timeouts (5s, 10s, 15s, 60s) and shuts down gracefully on SIGINT or SIGTERM, waiting up to 10s for in-flight requests. Under `go run`, `/version` has no build metadata to report, as shown above. A `go build` from a git checkout adds the commit, and a release build sets all three values, `built_at` included, with `go build -ldflags "-X main.version=v0.1.0 -X main.commit=$(git rev-parse HEAD) -X main.builtAt=$(date -u +%FT%TZ)"`.
 
 ## Quick start
 
