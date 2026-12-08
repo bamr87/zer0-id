@@ -95,12 +95,13 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | [ZID-010](features/features.yml) | Persistent storage with SQLite backend | planned | [`PRD.md`](PRD.md) | FR8 |
 | [ZID-011](features/features.yml) | Structured auth audit log | planned | [`PRD.md`](PRD.md) | FR9 |
 | [ZID-012](features/features.yml) | Accessible passkey login UI | planned | [`PRD.md`](PRD.md) | FR10 |
+| [ZID-013](features/features.yml) | Operational endpoints and a hardened HTTP server | shipped | [`main.go`](main.go) · [`README.md`](README.md) | FR1, NFR2 |
 
 **Requirement → feature trace**
 
 | Requirement | Features |
 | --- | --- |
-| FR1 | ZID-001 |
+| FR1 | ZID-001, ZID-013 |
 | FR2 | ZID-002 |
 | FR3 | ZID-003 |
 | FR4 | ZID-004 |
@@ -112,4 +113,5 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | FR8 | ZID-010 |
 | FR9 | ZID-011 |
 | FR10 | ZID-012 |
+| NFR2 | ZID-013 |
 <!-- features:end -->
