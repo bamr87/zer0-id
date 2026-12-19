@@ -90,7 +90,7 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | [ZID-005](features/features.yml) | WebAuthn passkey registration and login | planned | [`PRD.md`](PRD.md) | FR5 |
 | [ZID-006](features/features.yml) | Conformance test run against the OpenID suite | planned | [`PRD.md`](PRD.md) | FR6 |
 | [ZID-007](features/features.yml) | Standard CI gate | shipped | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | NFR1 |
-| [ZID-008](features/features.yml) | Constitution missions | planned | [`docs/constitution.md`](docs/constitution.md) · [`PRD.md`](PRD.md) | MR1 |
+| [ZID-008](features/features.yml) | Constitution missions | shipped | [`docs/constitution.md`](docs/constitution.md) · [`PRD.md`](PRD.md) | MR1 |
 | [ZID-009](features/features.yml) | Signing-key rotation with JWKS overlap | planned | [`PRD.md`](PRD.md) | FR7 |
 | [ZID-010](features/features.yml) | Persistent storage with SQLite backend | planned | [`PRD.md`](PRD.md) | FR8 |
 | [ZID-011](features/features.yml) | Structured auth audit log | planned | [`PRD.md`](PRD.md) | FR9 |
